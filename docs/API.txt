@@ -1,0 +1,7 @@
+GET /
+
+POST /auth/signin
+POST /auth/signup
+
+POST /geo-coordinates
+GET /geo-coordinates
