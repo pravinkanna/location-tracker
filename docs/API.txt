@@ -7,8 +7,8 @@ GET /collections - Get all collections
 POST /collections - Create a collection
 PATCH /collections - Update a collection
 
-GET /collections/<collection_id>/locations - Get all locations in a collection
-POST /collections/<collection_id>/locations - Add a location to a collection
+GET /collections/<collection_id> - Get all locations in a collection
+POST /collections/<collection_id> - Add a location to a collection
 
-GET /collections/<collection_id>/locations/<location_id> - Get a individual location in a collection
-PATCH /collections/<collection_id>/locations/<location_id> - Update a individual location in a collection
+GET /collections/<collection_id>/<location_id> - Get a individual location in a collection
+PATCH /collections/<collection_id>/<location_id> - Update a individual location in a collection

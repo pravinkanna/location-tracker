@@ -5,6 +5,9 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"github.com/pravinkanna/location-tracker/internal/auth"
+	"github.com/pravinkanna/location-tracker/internal/collection"
+	"github.com/pravinkanna/location-tracker/internal/location"
 )
 
 func main() {
@@ -14,48 +17,38 @@ func main() {
 		ctx.JSON(http.StatusOK, gin.H{"status": "OK"})
 	})
 
-	r.POST("/auth/signup", func(ctx *gin.Context) {
-		ctx.JSON(http.StatusOK, gin.H{"status": "under construction"})
-	})
+	// Public routes -- no auth required
+	public := r.Group("/auth")
+	{
+		public.POST("/signup", auth.SignupHandler)
+		public.POST("/signin", auth.SigninHandler)
+	}
 
-	r.POST("/auth/signin", func(ctx *gin.Context) {
-		ctx.JSON(http.StatusOK, gin.H{"status": "under construction"})
-	})
+	// Private routes -- auth required
+	collections := r.Group("/collections")
+	collections.Use(auth.AuthMiddleware())
+	{
+		// Get all collections
+		collections.GET("", collection.GetAllCollectionsHandler)
 
-	// Get all collections
-	r.GET("/collections", func(ctx *gin.Context) {
-		ctx.JSON(http.StatusOK, gin.H{"status": "under construction"})
-	})
+		// Create a collection
+		collections.POST("", collection.CreateCollectionHandler)
 
-	// Create a collection
-	r.POST("/collections", func(ctx *gin.Context) {
-		ctx.JSON(http.StatusOK, gin.H{"status": "under construction"})
-	})
+		// Update a collection
+		collections.PATCH("", collection.UpdateCollectionHandler)
 
-	// Update a collection
-	r.PATCH("/collections", func(ctx *gin.Context) {
-		ctx.JSON(http.StatusOK, gin.H{"status": "under construction"})
-	})
+		// Get all locations in a collection
+		collections.GET("/:collectionId", location.GetAllLocationsInCollectionHandler)
 
-	// Get all locations in a collection
-	r.GET("/collections/:collectionId/locations", func(ctx *gin.Context) {
-		ctx.JSON(http.StatusOK, gin.H{"status": "under construction"})
-	})
+		// Add a location to a collection
+		collections.POST("/:collectionId", location.AddLocationToCollectionHandler)
 
-	// Add a location to a collection
-	r.POST("/collections/:collectionId/locations", func(ctx *gin.Context) {
-		ctx.JSON(http.StatusOK, gin.H{"status": "under construction"})
-	})
+		// Get a individual location in a collection
+		collections.GET("/:collectionId/:locationId", location.GetLocationInCollectionHandler)
 
-	// Get a individual location in a collection
-	r.GET("/collections/:collectionId/locations/:locationId", func(ctx *gin.Context) {
-		ctx.JSON(http.StatusOK, gin.H{"status": "under construction"})
-	})
-
-	// Update a individual location in a collection
-	r.PATCH("/collections/:collectionId/locations/:locationId", func(ctx *gin.Context) {
-		ctx.JSON(http.StatusOK, gin.H{"status": "under construction"})
-	})
+		// Update a individual location in a collection
+		collections.PATCH("/:collectionId/:locationId", location.UpdateLocationInCollectionHandler)
+	}
 
 	err := r.Run(":8080")
 	if err != nil {
